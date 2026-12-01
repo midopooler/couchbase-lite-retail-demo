@@ -16,10 +16,14 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.core.content.ContextCompat
 import com.couchbase.lite.CouchbaseLite
 import com.cb.retaildemo.ui.theme.GroceryApplicationTheme
 
+@OptIn(ExperimentalComposeUiApi::class)
 class MainActivity : ComponentActivity() {
     private lateinit var authManager: AuthenticationManager
     
@@ -51,7 +55,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             GroceryApplicationTheme {
                 Surface(
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier
+                        .fillMaxSize()
+                        // Expose Compose testTags as Android resource IDs for Appium.
+                        .semantics { testTagsAsResourceId = true },
                     color = MaterialTheme.colorScheme.background
                 ) {
                     // Check if user is already authenticated (from stored session)

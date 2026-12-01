@@ -107,6 +107,12 @@ class DatabaseManager(private val context: Context) {
             // Recreate indexes in the correct scope for this user
             setupIndexes()
 
+            // sauce-demo: with App Services off, nothing re-seeds after login, so seed the
+            // logged-in store's scope now. No-op for collections that already have data.
+            if (!AppConfig.ENABLE_APP_SERVICES_SYNC) {
+                prepareCopilotData()
+            }
+
             // Reconfigure and start App Services sync with correct endpoint.
             // setupAndStartSync() guarantees: stop old → create replicator → start new.
             // Only mark as enabled if setup actually succeeded (no exception thrown).

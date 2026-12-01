@@ -13,6 +13,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
@@ -111,6 +112,7 @@ fun InventoryScreen(
                 }
             },
             modifier = Modifier
+                .testTag("inventory_search")
                 .fillMaxWidth()
                 .padding(16.dp),
             placeholder = { Text("Search products...") },

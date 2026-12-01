@@ -147,7 +147,7 @@ object AppConfig {
      * if the free-tier cluster has hibernated, since a hibernated backend with seeding off
      * means an empty inventory rather than a stale one.
      */
-    const val ENABLE_LOCAL_DATASET_SEEDING = false
+    const val ENABLE_LOCAL_DATASET_SEEDING = true // sauce-demo: run with no backend
 
     /**
      * Cosine-distance ceiling for a result to count as relevant.
@@ -187,8 +187,8 @@ object AppConfig {
     const val SYNC_ALLOW_BACKGROUND = true
     
     // MARK: - Feature Flags
-    const val ENABLE_APP_SERVICES_SYNC = true
-    const val ENABLE_P2P_SYNC = true
+    const val ENABLE_APP_SERVICES_SYNC = false // sauce-demo: no Capella in the test cloud
+    const val ENABLE_P2P_SYNC = false // sauce-demo: avoid permission prompts on cloud devices
     const val ENABLE_AUTO_DATA_SEEDING = false // DISABLED: No more hard-coded data
     
     // MARK: - P2P (Peer-to-Peer) Configuration

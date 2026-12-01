@@ -22,6 +22,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -180,6 +181,7 @@ fun LoginScreen(
                             placeholder = { Text("Enter username") },
                             modifier = Modifier
                                 .weight(1f)
+                                .testTag("login_username")
                                 .padding(horizontal = 8.dp, vertical = 10.dp), // Reduced padding for shorter height
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(
@@ -240,6 +242,7 @@ fun LoginScreen(
                             placeholder = { Text("Enter password") },
                             modifier = Modifier
                                 .weight(1f)
+                                .testTag("login_password")
                                 .padding(horizontal = 8.dp, vertical = 10.dp), // Reduced padding for shorter height
                             singleLine = true,
                             visualTransformation = if (isPasswordVisible) 
@@ -316,7 +319,8 @@ fun LoginScreen(
                 Button(
                     onClick = { handleLogin() },
                     modifier = Modifier
-                        .fillMaxWidth(),
+                        .fillMaxWidth()
+                        .testTag("login_button"),
                     enabled = !isLoading,
                     colors = ButtonDefaults.buttonColors(
                         containerColor = Color(0xFFFC9C0C)
