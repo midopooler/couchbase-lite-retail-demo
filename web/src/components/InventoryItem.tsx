@@ -34,7 +34,7 @@ const InventoryItem = ({ item, onCountChange }: InventoryItemProps) => {
   };
 
   return (
-    <Card className="group relative overflow-hidden transition-all duration-300 hover:shadow-medium hover:scale-105 border border-border/50">
+    <Card data-testid={`inventory-item-${item.id}`} className="group relative overflow-hidden transition-all duration-300 hover:shadow-medium hover:scale-105 border border-border/50">
       {showAlert && (
         <div className="absolute inset-0 bg-success/95 flex items-center justify-center z-10 rounded-lg">
           <div className="text-center text-success-foreground">
@@ -75,7 +75,7 @@ const InventoryItem = ({ item, onCountChange }: InventoryItemProps) => {
             <div className="py-3">
               <div className="text-center mb-3">
                 <p className="text-sm font-medium mb-1">Inventory Count</p>
-                <div className={`text-4xl font-extrabold ${getCountColor(item.count)}`}>
+                <div data-testid="item-count" className={`text-4xl font-extrabold ${getCountColor(item.count)}`}>
                   {item.count}
                 </div>
                 {item.count <= 10 && (
@@ -91,6 +91,7 @@ const InventoryItem = ({ item, onCountChange }: InventoryItemProps) => {
                   variant="outline"
                   size="icon"
                   onClick={() => handleCountChange(false)}
+                  aria-label={`Decrease count for ${item.name}`}
                   disabled={item.count === 0}
                   className="h-8 w-8 rounded-full"
                 >
@@ -101,6 +102,7 @@ const InventoryItem = ({ item, onCountChange }: InventoryItemProps) => {
                   variant="outline"
                   size="icon"
                   onClick={() => handleCountChange(true)}
+                  aria-label={`Increase count for ${item.name}`}
                   className="h-8 w-8 rounded-full"
                 >
                   <Plus className="h-3 w-3" />
