@@ -6,6 +6,9 @@ import { InventoryItem as InventoryItemType } from "@/lib/mockData";
 import { Minus, Plus, Package } from "lucide-react";
 import { toast } from "sonner";
 
+// Items at or below this count need re-ordering.
+const LOW_STOCK_THRESHOLD = 10;
+
 interface InventoryItemProps {
   item: InventoryItemType;
   onCountChange: (id: string, newCount: number) => void;
@@ -28,7 +31,7 @@ const InventoryItem = ({ item, onCountChange }: InventoryItemProps) => {
   };
 
   const getCountColor = (count: number) => {
-    if (count <= 10) return "text-destructive font-bold";
+    if (count < LOW_STOCK_THRESHOLD) return "text-destructive font-bold";
     if (count <= 20) return "text-warning font-semibold";
     return "text-success font-semibold";
   };
@@ -78,7 +81,7 @@ const InventoryItem = ({ item, onCountChange }: InventoryItemProps) => {
                 <div data-testid="item-count" className={`text-4xl font-extrabold ${getCountColor(item.count)}`}>
                   {item.count}
                 </div>
-                {item.count <= 10 && (
+                {item.count < LOW_STOCK_THRESHOLD && (
                   <Badge variant="destructive" className="mt-1 text-xs">
                     Low Stock
                   </Badge>
