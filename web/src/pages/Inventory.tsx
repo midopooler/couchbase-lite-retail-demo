@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { inventoryData, categories, InventoryItem as InventoryItemType } from "@/lib/mockData";
 import InventoryItem from "@/components/InventoryItem";
+import { isLowStock } from "@/lib/stock";
 import { ArrowLeft, Search, Package2 } from "lucide-react";
 
 const Inventory = () => {
@@ -54,7 +55,7 @@ const Inventory = () => {
   };
 
   const totalItems = filteredItems.length;
-  const lowStockItems = filteredItems.filter(item => item.count <= 10).length;
+  const lowStockItems = filteredItems.filter(item => isLowStock(item.count)).length;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-background via-muted/30 to-accent/5">
